@@ -1,0 +1,46 @@
+-- জীবন ব্যবস্থাপনা (LifeManager Cloud) — Cloudflare D1 Schema
+-- নোট: worker.js প্রথম রিকোয়েস্টেই এই টেবিলগুলো নিজে তৈরি করে নেয়; চাইলে D1 Console-এও রান করতে পারেন।
+
+CREATE TABLE IF NOT EXISTS "Settings" ("Key" TEXT PRIMARY KEY, "Value" TEXT DEFAULT '');
+CREATE TABLE IF NOT EXISTS "Users" ("UserID" TEXT PRIMARY KEY, "Email" TEXT NOT NULL, "Name" TEXT DEFAULT '', "PasswordHash" TEXT NOT NULL, "Salt" TEXT NOT NULL, "Role" TEXT DEFAULT 'user', "Status" TEXT DEFAULT 'pending', "Setup" TEXT DEFAULT '', "CreatedAt" TEXT DEFAULT '', "LastLogin" TEXT DEFAULT '', "Photo" TEXT DEFAULT '');
+CREATE INDEX IF NOT EXISTS "idx_users_email" ON "Users"("Email");
+CREATE TABLE IF NOT EXISTS "Sessions" ("TokenHash" TEXT PRIMARY KEY, "UserID" TEXT NOT NULL, "Expires" TEXT NOT NULL, "CreatedAt" TEXT DEFAULT '');
+CREATE INDEX IF NOT EXISTS "idx_sessions_uid" ON "Sessions"("UserID");
+CREATE TABLE IF NOT EXISTS "Accounts" ("ID" TEXT PRIMARY KEY, "Name" TEXT NOT NULL, "Type" TEXT DEFAULT 'Cash', "OpeningBalance" REAL DEFAULT 0, "Active" TEXT DEFAULT 'Yes', "Notes" TEXT DEFAULT '', "CreatedAt" TEXT DEFAULT '', "UserID" TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS "idx_accounts_uid" ON "Accounts"("UserID");
+CREATE TABLE IF NOT EXISTS "Income" ("ID" TEXT PRIMARY KEY, "Date" TEXT NOT NULL, "Source" TEXT DEFAULT '', "Type" TEXT DEFAULT '', "Amount" REAL DEFAULT 0, "Kind" TEXT DEFAULT 'Actual', "AccountID" TEXT DEFAULT '', "Description" TEXT DEFAULT '', "CreatedAt" TEXT DEFAULT '', "UserID" TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS "idx_income_uid" ON "Income"("UserID");
+CREATE TABLE IF NOT EXISTS "Expenses" ("ID" TEXT PRIMARY KEY, "Date" TEXT NOT NULL, "Time" TEXT DEFAULT '', "Category" TEXT DEFAULT '', "Amount" REAL DEFAULT 0, "PaymentMethod" TEXT DEFAULT 'Cash', "AccountID" TEXT DEFAULT '', "Description" TEXT DEFAULT '', "RefType" TEXT DEFAULT '', "RefID" TEXT DEFAULT '', "CreatedAt" TEXT DEFAULT '', "UserID" TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS "idx_expenses_uid" ON "Expenses"("UserID");
+CREATE TABLE IF NOT EXISTS "Transfers" ("ID" TEXT PRIMARY KEY, "Date" TEXT NOT NULL, "FromAccountID" TEXT DEFAULT '', "ToAccountID" TEXT DEFAULT '', "Amount" REAL DEFAULT 0, "Description" TEXT DEFAULT '', "CreatedAt" TEXT DEFAULT '', "UserID" TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS "idx_transfers_uid" ON "Transfers"("UserID");
+CREATE TABLE IF NOT EXISTS "Debts" ("ID" TEXT PRIMARY KEY, "Direction" TEXT NOT NULL, "Person" TEXT NOT NULL, "Contact" TEXT DEFAULT '', "Date" TEXT NOT NULL, "DueDate" TEXT DEFAULT '', "TotalAmount" REAL DEFAULT 0, "AccountID" TEXT DEFAULT '', "Status" TEXT DEFAULT 'Open', "Notes" TEXT DEFAULT '', "CreatedAt" TEXT DEFAULT '', "UserID" TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS "idx_debts_uid" ON "Debts"("UserID");
+CREATE TABLE IF NOT EXISTS "Debt_Payments" ("ID" TEXT PRIMARY KEY, "DebtID" TEXT NOT NULL, "Date" TEXT NOT NULL, "Amount" REAL DEFAULT 0, "AccountID" TEXT DEFAULT '', "Note" TEXT DEFAULT '', "CreatedAt" TEXT DEFAULT '', "UserID" TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS "idx_debt_payments_uid" ON "Debt_Payments"("UserID");
+CREATE INDEX IF NOT EXISTS "idx_debt_payments_did" ON "Debt_Payments"("DebtID");
+CREATE TABLE IF NOT EXISTS "Tasks" ("ID" TEXT PRIMARY KEY, "Title" TEXT NOT NULL, "Description" TEXT DEFAULT '', "Category" TEXT DEFAULT 'Personal Tasks', "StartDate" TEXT DEFAULT '', "DueDate" TEXT DEFAULT '', "DueTime" TEXT DEFAULT '', "Priority" TEXT DEFAULT 'Medium', "Recurrence" TEXT DEFAULT 'None', "Status" TEXT DEFAULT 'Pending', "ReminderMinutes" REAL DEFAULT 0, "ReminderOn" TEXT DEFAULT 'Yes', "CreatedAt" TEXT DEFAULT '', "CompletedAt" TEXT DEFAULT '', "UserID" TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS "idx_tasks_uid" ON "Tasks"("UserID");
+CREATE TABLE IF NOT EXISTS "Task_History" ("ID" TEXT PRIMARY KEY, "TaskID" TEXT NOT NULL, "Title" TEXT DEFAULT '', "CycleDate" TEXT DEFAULT '', "CompletedAt" TEXT DEFAULT '', "UserID" TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS "idx_task_history_uid" ON "Task_History"("UserID");
+CREATE TABLE IF NOT EXISTS "Amal_Tracker" ("Key" TEXT PRIMARY KEY, "Date" TEXT NOT NULL, "HabitID" TEXT NOT NULL, "Status" TEXT DEFAULT '', "Note" TEXT DEFAULT '', "UpdatedAt" TEXT DEFAULT '', "UserID" TEXT NOT NULL, "Count" TEXT DEFAULT '');
+CREATE INDEX IF NOT EXISTS "idx_amal_uid" ON "Amal_Tracker"("UserID");
+CREATE TABLE IF NOT EXISTS "Habits" ("ID" TEXT PRIMARY KEY, "Name" TEXT NOT NULL, "Type" TEXT NOT NULL, "Active" TEXT DEFAULT 'Yes', "SortOrder" REAL DEFAULT 99, "UserID" TEXT NOT NULL, "CountUnit" TEXT DEFAULT '');
+CREATE INDEX IF NOT EXISTS "idx_habits_uid" ON "Habits"("UserID");
+CREATE TABLE IF NOT EXISTS "Goals" ("ID" TEXT PRIMARY KEY, "Title" TEXT NOT NULL, "Type" TEXT DEFAULT 'Personal Development', "Target" REAL DEFAULT 0, "Current" REAL DEFAULT 0, "Unit" TEXT DEFAULT '', "Deadline" TEXT DEFAULT '', "Status" TEXT DEFAULT 'Active', "Notes" TEXT DEFAULT '', "CreatedAt" TEXT DEFAULT '', "UserID" TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS "idx_goals_uid" ON "Goals"("UserID");
+CREATE TABLE IF NOT EXISTS "Calendar" ("ID" TEXT PRIMARY KEY, "Title" TEXT NOT NULL, "Date" TEXT NOT NULL, "Time" TEXT DEFAULT '', "Type" TEXT DEFAULT 'Event', "Notes" TEXT DEFAULT '', "CreatedAt" TEXT DEFAULT '', "UserID" TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS "idx_calendar_uid" ON "Calendar"("UserID");
+CREATE TABLE IF NOT EXISTS "Bills" ("ID" TEXT PRIMARY KEY, "Name" TEXT NOT NULL, "Category" TEXT DEFAULT 'Utility', "DueDate" TEXT NOT NULL, "ExpectedAmount" REAL DEFAULT 0, "PaidAmount" REAL DEFAULT 0, "Status" TEXT DEFAULT 'Unpaid', "Recurrence" TEXT DEFAULT 'Monthly', "ReminderDays" REAL DEFAULT 3, "AccountID" TEXT DEFAULT '', "LastPaidDate" TEXT DEFAULT '', "Notes" TEXT DEFAULT '', "CreatedAt" TEXT DEFAULT '', "UserID" TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS "idx_bills_uid" ON "Bills"("UserID");
+CREATE TABLE IF NOT EXISTS "Journal" ("ID" TEXT PRIMARY KEY, "Date" TEXT NOT NULL, "Category" TEXT DEFAULT 'Daily Journal', "Title" TEXT DEFAULT '', "Content" TEXT DEFAULT '', "CreatedAt" TEXT DEFAULT '', "UpdatedAt" TEXT DEFAULT '', "UserID" TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS "idx_journal_uid" ON "Journal"("UserID");
+CREATE TABLE IF NOT EXISTS "Fund_In" ("ID" TEXT PRIMARY KEY, "Date" TEXT NOT NULL, "Person" TEXT NOT NULL, "Amount" REAL DEFAULT 0, "Purpose" TEXT DEFAULT '', "Notes" TEXT DEFAULT '', "CreatedAt" TEXT DEFAULT '', "UserID" TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS "idx_fund_in_uid" ON "Fund_In"("UserID");
+CREATE TABLE IF NOT EXISTS "Fund_Out" ("ID" TEXT PRIMARY KEY, "Date" TEXT NOT NULL, "Person" TEXT NOT NULL, "Amount" REAL DEFAULT 0, "Category" TEXT DEFAULT '', "Notes" TEXT DEFAULT '', "CreatedAt" TEXT DEFAULT '', "UserID" TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS "idx_fund_out_uid" ON "Fund_Out"("UserID");
+CREATE TABLE IF NOT EXISTS "Notifications" ("ID" TEXT PRIMARY KEY, "Date" TEXT NOT NULL, "Type" TEXT DEFAULT '', "Message" TEXT DEFAULT '', "Channel" TEXT DEFAULT '', "CreatedAt" TEXT DEFAULT '', "UserID" TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS "idx_notifications_uid" ON "Notifications"("UserID");
+CREATE TABLE IF NOT EXISTS "Audit_Log" ("Timestamp" TEXT NOT NULL, "User" TEXT DEFAULT '', "Action" TEXT DEFAULT '', "Sheet" TEXT DEFAULT '', "RecordID" TEXT DEFAULT '', "Details" TEXT DEFAULT '');
+CREATE TABLE IF NOT EXISTS "_kv" ("k" TEXT PRIMARY KEY, "v" TEXT DEFAULT '', "expires_at" INTEGER DEFAULT 0);
+CREATE TABLE IF NOT EXISTS "_backups" ("id" TEXT PRIMARY KEY, "name" TEXT NOT NULL, "created_at" TEXT NOT NULL, "data" TEXT NOT NULL);
