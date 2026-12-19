@@ -29,7 +29,7 @@ import org.json.JSONObject;
 
 import java.io.File;
 
-/** হোম স্ক্রিন উইজেট: ছবি এঁকে দেখানো হয় যাতে তিরো বাংলা ফন্ট ব্যবহার করা যায় */
+
 public class TaskWidget extends AppWidgetProvider {
 
     static final String FONT_FILE = "TiroBangla-Regular.ttf";
@@ -63,7 +63,7 @@ public class TaskWidget extends AppWidgetProvider {
     static final String ACTION_REFRESH = "com.lifemanager.cloud.WIDGET_REFRESH";
     static final String[] KEYS = {"funds", "expenses", "add", "income", "more"};
     static final String[] ICONS = {"🏦", "💸", "＋", "💰", "☰"};
-    static final String[] LABELS = {"ব্যয় বরাদ্দ", "খরচ", "যোগ", "আয়", "আরও"};
+    static final String[] LABELS = {"Funds", "Expense", "Add", "Income", "More"};
     static final int[] IDS = {R.id.ic1, R.id.ic2, R.id.ic3, R.id.ic4, R.id.ic5};
 
     static final String ACTION_NOW = "com.lifemanager.cloud.WIDGET_REFRESH_NOW";
@@ -80,7 +80,7 @@ public class TaskWidget extends AppWidgetProvider {
             h.post(new Runnable() {
                 @Override
                 public void run() {
-                    Toast.makeText(c, "হালনাগাদ হচ্ছে…", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(c, "Updating...", Toast.LENGTH_SHORT).show();
                 }
             });
             new Thread(new Runnable() {
@@ -92,9 +92,9 @@ public class TaskWidget extends AppWidgetProvider {
                         fetchWeather(c);
                         int r = fetchData(c);
                         refreshAll(c);
-                        msg = r == 1 ? "হালনাগাদ হয়েছে" : r == 0 ? "অ্যাপ একবার খুলে লগইন করুন" : "ইন্টারনেট/লগইন সমস্যা — আগের তথ্য দেখানো হচ্ছে";
+                        msg = r == 1 ? "Updated" : r == 0 ? "Open LM app once to sign in" : "Connection error — showing cached data";
                     } catch (Throwable t) {
-                        msg = "হালনাগাদ করা যায়নি";
+                        msg = "Update failed";
                     } finally {
                         pr.finish();
                     }
@@ -127,7 +127,7 @@ public class TaskWidget extends AppWidgetProvider {
         try {
             v.setImageViewBitmap(R.id.img, draw(c, infoW, infoH));
         } catch (Throwable t) {
-            // ছবি আঁকা ব্যর্থ হলে খালি থাকবে
+            
         }
         float cellW = infoW / 5f;
         for (int i = 0; i < 5; i++) {
@@ -158,7 +158,7 @@ public class TaskWidget extends AppWidgetProvider {
         scheduleRefresh(c);
     }
 
-    /** পরের নামাজের সময় বা মধ্যরাতে উইজেট নিজে নতুন করে আঁকবে */
+    
     static void scheduleRefresh(Context c) {
         try {
             loadAsr(c);
@@ -192,7 +192,7 @@ public class TaskWidget extends AppWidgetProvider {
         }
     }
 
-    /** ফোনের সর্বশেষ জানা অবস্থান নিয়ে রাখে; জায়গা বদলালে শহরের নাম নতুন করে বের করে */
+    
     static void refreshLocation(final Context c) {
         try {
             if (manual(c)) return;
@@ -218,7 +218,7 @@ public class TaskWidget extends AppWidgetProvider {
                 @Override
                 public void run() {
                     try {
-                        android.location.Geocoder g = new android.location.Geocoder(c, new java.util.Locale("bn", "BD"));
+                        android.location.Geocoder g = new android.location.Geocoder(c, java.util.Locale.ENGLISH);
                         java.util.List<android.location.Address> l = g.getFromLocation(lat, lng, 1);
                         if (l != null && !l.isEmpty()) {
                             android.location.Address a = l.get(0);
@@ -275,7 +275,7 @@ public class TaskWidget extends AppWidgetProvider {
         return TimeZone.getDefault();
     }
 
-    /** অ্যাপ থেকে নিজে বাছাই করা জায়গা: json = {name, lat, lng, tz}; ফাঁকা হলে আবার অটো */
+    
     static void setPlace(Context c, String json) {
         SharedPreferences.Editor e = c.getSharedPreferences("loc", Context.MODE_PRIVATE).edit();
         try {
@@ -295,25 +295,9 @@ public class TaskWidget extends AppWidgetProvider {
         e.apply();
     }
 
-    static final String[][] BN_CITY = {
-        {"dhaka", "ঢাকা"}, {"gazipur", "গাজীপুর"}, {"narayanganj", "নারায়ণগঞ্জ"}, {"narsingdi", "নরসিংদী"}, {"manikganj", "মানিকগঞ্জ"},
-        {"munshiganj", "মুন্সিগঞ্জ"}, {"tangail", "টাঙ্গাইল"}, {"kishoreganj", "কিশোরগঞ্জ"}, {"faridpur", "ফরিদপুর"}, {"madaripur", "মাদারীপুর"},
-        {"shariatpur", "শরীয়তপুর"}, {"gopalganj", "গোপালগঞ্জ"}, {"rajbari", "রাজবাড়ী"}, {"chattogram", "চট্টগ্রাম"}, {"chittagong", "চট্টগ্রাম"},
-        {"cox's bazar", "কক্সবাজার"}, {"coxs bazar", "কক্সবাজার"}, {"cumilla", "কুমিল্লা"}, {"comilla", "কুমিল্লা"}, {"feni", "ফেনী"},
-        {"brahmanbaria", "ব্রাহ্মণবাড়িয়া"}, {"rangamati", "রাঙ্গামাটি"}, {"noakhali", "নোয়াখালী"}, {"chandpur", "চাঁদপুর"}, {"lakshmipur", "লক্ষ্মীপুর"},
-        {"khagrachhari", "খাগড়াছড়ি"}, {"khagrachari", "খাগড়াছড়ি"}, {"bandarban", "বান্দরবান"}, {"rajshahi", "রাজশাহী"}, {"bogura", "বগুড়া"},
-        {"bogra", "বগুড়া"}, {"pabna", "পাবনা"}, {"sirajganj", "সিরাজগঞ্জ"}, {"natore", "নাটোর"}, {"naogaon", "নওগাঁ"},
-        {"chapainawabganj", "চাঁপাইনবাবগঞ্জ"}, {"nawabganj", "চাঁপাইনবাবগঞ্জ"}, {"joypurhat", "জয়পুরহাট"}, {"khulna", "খুলনা"}, {"jashore", "যশোর"},
-        {"jessore", "যশোর"}, {"satkhira", "সাতক্ষীরা"}, {"bagerhat", "বাগেরহাট"}, {"kushtia", "কুষ্টিয়া"}, {"jhenaidah", "ঝিনাইদহ"},
-        {"chuadanga", "চুয়াডাঙ্গা"}, {"meherpur", "মেহেরপুর"}, {"magura", "মাগুরা"}, {"narail", "নড়াইল"}, {"barishal", "বরিশাল"},
-        {"barisal", "বরিশাল"}, {"bhola", "ভোলা"}, {"patuakhali", "পটুয়াখালী"}, {"pirojpur", "পিরোজপুর"}, {"barguna", "বরগুনা"},
-        {"jhalokati", "ঝালকাঠি"}, {"sylhet", "সিলেট"}, {"moulvibazar", "মৌলভীবাজার"}, {"habiganj", "হবিগঞ্জ"}, {"sunamganj", "সুনামগঞ্জ"},
-        {"rangpur", "রংপুর"}, {"dinajpur", "দিনাজপুর"}, {"kurigram", "কুড়িগ্রাম"}, {"gaibandha", "গাইবান্ধা"}, {"nilphamari", "নীলফামারী"},
-        {"lalmonirhat", "লালমনিরহাট"}, {"thakurgaon", "ঠাকুরগাঁও"}, {"panchagarh", "পঞ্চগড়"}, {"mymensingh", "ময়মনসিংহ"}, {"jamalpur", "জামালপুর"},
-        {"netrokona", "নেত্রকোণা"}, {"sherpur", "শেরপুর"}
-    };
+    static final String[][] BN_CITY = {};
 
-    /** ইংরেজিতে এলে বাংলাদেশের জেলার নাম বাংলায় বদলে দেয় */
+    
     static String bnName(String n) {
         if (n == null) return "";
         String k = n.toLowerCase().replace(" district", "").replace(" division", "").replace(" city", "").replace(" sadar", "").trim();
@@ -331,7 +315,7 @@ public class TaskWidget extends AppWidgetProvider {
         return (n == null || n.isEmpty()) ? Islamic.cityName(loc[0], loc[1]) : bnName(n);
     }
 
-    /** সংরক্ষিত অবস্থান (না থাকলে খুলনা) */
+    
     static double[] location(Context c) {
         SharedPreferences p = c.getSharedPreferences("loc", Context.MODE_PRIVATE);
         if (p.getBoolean("manual", false) && p.contains("mlat")) {
@@ -346,12 +330,12 @@ public class TaskWidget extends AppWidgetProvider {
                 .putLong("lat", Double.doubleToLongBits(lat)).putLong("lng", Double.doubleToLongBits(lng)).apply();
     }
 
-    /** অ্যাপ থেকে সেশন জমা (উইজেট নিজে সার্ভার থেকে কাজ আনার জন্য) */
+    
     static void setSession(Context c, String url, String token) {
         c.getSharedPreferences("session", Context.MODE_PRIVATE).edit().putString("url", url == null ? "" : url).putString("token", token == null ? "" : token).apply();
     }
 
-    /** ফেরত: 1 = সফল, 0 = সেশন নেই, -1 = ব্যর্থ */
+    
     static int fetchData(Context c) {
         try {
             SharedPreferences s = c.getSharedPreferences("session", Context.MODE_PRIVATE);
@@ -396,7 +380,7 @@ public class TaskWidget extends AppWidgetProvider {
                 upc.put(dm + (tm.isEmpty() ? "" : " " + Islamic.bn(tm)) + "  " + t.optString("Title", ""));
             }
             JSONObject out = new JSONObject();
-            out.put("title", "আজকের কাজ (" + Islamic.bn(tn) + ")");
+            out.put("title", "Today's Tasks (" + tn + ")");
             out.put("today", today);
             out.put("todayCount", tn);
             out.put("upcoming", upc);
@@ -410,7 +394,7 @@ public class TaskWidget extends AppWidgetProvider {
         }
     }
 
-    /** রিফ্রেশ আইকন (গোল তীর) */
+    
     static Bitmap refreshIcon(Context c) {
         float d = c.getResources().getDisplayMetrics().density;
         int px = Math.round(26 * d);
@@ -436,7 +420,7 @@ public class TaskWidget extends AppWidgetProvider {
         return bmp;
     }
 
-    /** নিচের ৫টি আইকন-বোতাম */
+    
     static Bitmap icon(Context c, int i, float wDp, float hDp) {
         float d = c.getResources().getDisplayMetrics().density;
         Bitmap bmp = Bitmap.createBitmap(Math.max(1, Math.round(wDp * d)), Math.round(hDp * d), Bitmap.Config.ARGB_8888);
@@ -467,15 +451,7 @@ public class TaskWidget extends AppWidgetProvider {
         return bmp;
     }
 
-    static Typeface font(Context c, boolean bold) {
-        Typeface base = null;
-        try {
-            File f = new File(c.getFilesDir(), FONT_FILE);
-            if (f.exists() && f.length() > 10000) {
-                if (cached == null || cachedLen != f.length()) {
-                    cached = Typeface.createFromFile(f);
-                    cachedLen = f.length();
-                }
+    static Typeface font(Context c, boolean bold) { return bold ? Typeface.DEFAULT_BOLD : Typeface.SANS_SERIF; }
                 base = cached;
             }
         } catch (Throwable ignored) {
@@ -484,7 +460,7 @@ public class TaskWidget extends AppWidgetProvider {
         return bold ? Typeface.create(base, Typeface.BOLD) : base;
     }
 
-    /** ইমোজি/অদ্ভুত চিহ্ন বাদ দেয় (ফন্টে এগুলো নেই) */
+    
     static String clean(String s) {
         if (s == null) return "";
         StringBuilder b = new StringBuilder();
@@ -508,7 +484,7 @@ public class TaskWidget extends AppWidgetProvider {
         return r;
     }
 
-    /** লেখা জায়গায় না ধরলে ফন্ট ছোট করে বসায় */
+    
     static float fit(Paint p, String s, float maxW, float size, float min) {
         p.setTextSize(size);
         while (p.measureText(s) > maxW && size > min) {
@@ -538,7 +514,7 @@ public class TaskWidget extends AppWidgetProvider {
         JSONArray fundArr = null;
         String json = c.getSharedPreferences("widget", Context.MODE_PRIVATE).getString("json", "");
         if (json.isEmpty()) {
-            empty = "কাজ দেখতে অ্যাপ একবার খুলুন";
+            empty = "Open LM app to view tasks";
         } else {
             try {
                 JSONObject o = new JSONObject(json);
@@ -549,7 +525,7 @@ public class TaskWidget extends AppWidgetProvider {
                 JSONObject fo = o.optJSONObject("fund");
                 if (fo != null) fundArr = fo.optJSONArray("persons");
             } catch (Exception e) {
-                empty = "তথ্য পড়া যায়নি, অ্যাপ খুলুন";
+                empty = "Could not load data, open LM app";
             }
         }
 
@@ -568,7 +544,7 @@ public class TaskWidget extends AppWidgetProvider {
         tmr.add(Calendar.DAY_OF_MONTH, 1);
         double nextFajr = Islamic.prayer(tmr, loc[0], loc[1], tz)[0];
 
-        // ---- হেডার: ঠিক মাঝখানে দাগ, দুই পাশেই লেখা মাঝ বরাবর ----
+        
         float mid = W / 2f;
         float lcx = mid / 2f, lw = mid - 12;
         float rLeft = mid + 6, rRight = W - 34;
@@ -587,18 +563,18 @@ public class TaskWidget extends AppWidgetProvider {
         cv.drawRect(mid, 6, mid + 1, 50, ln);
 
         p.setColor(0xFFFFFFFF);
-        ctext(cv, p, "সূর্যোদয় " + Islamic.fmt(t[1]), rcx, 17, rw, 11.5f, 8.5f);
-        ctext(cv, p, "সূর্যাস্ত " + Islamic.fmt(t[4]), rcx, 32, rw, 11.5f, 8.5f);
+        ctext(cv, p, "Sunrise " + Islamic.fmt(t[1]), rcx, 17, rw, 11.5f, 8.5f);
+        ctext(cv, p, "Sunset " + Islamic.fmt(t[4]), rcx, 32, rw, 11.5f, 8.5f);
         p.setColor(0xFFFBD3E5);
         String wx = weatherText(c, loc);
         ctext(cv, p, city(c, loc) + (wx.isEmpty() ? "" : " • " + wx), rcx, 47, rw, 11.5f, 7.5f);
 
-        // ---- পাঁচ ওয়াক্ত ----
-        String[] names = {"ফজর", "যোহর", "আসর", "মাগরিব", "ইশা"};
+        
+        String[] names = {"Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"};
         double[] pt = {t[0], t[2], t[3], t[4], t[5]};
         double[] pe = {t[1], t[3], t[4], t[5], nextFajr};
         double nowH = now.get(Calendar.HOUR_OF_DAY) + now.get(Calendar.MINUTE) / 60.0;
-        // এখন যে ওয়াক্ত চলছে সেটাই সাদা: শুরু থেকে শেষ পর্যন্ত (সূর্যোদয় থেকে যোহর পর্যন্ত কোনোটাই সাদা নয়)
+        
         int next = -1;
         for (int i = 0; i < 4; i++) { if (nowH >= pt[i] && nowH < pe[i]) { next = i; break; } }
         if (next < 0 && (nowH >= pt[4] || nowH < pt[0])) next = 4;
@@ -618,10 +594,10 @@ public class TaskWidget extends AppWidgetProvider {
             ctext(cv, p, Islamic.fmt(pt[i]), x0 + pw / 2, top + 23, pw - 4, 11.5f, 8.5f);
             p.setTypeface(reg);
             p.setColor(on ? 0xFF6B6B75 : 0xFFFBD3E5);
-            ctext(cv, p, "শেষ " + Islamic.fmt(pe[i]), x0 + pw / 2, top + 31, pw - 4, 7.5f, 5.5f);
+            ctext(cv, p, "Ends " + Islamic.fmt(pe[i]), x0 + pw / 2, top + 31, pw - 4, 7.5f, 5.5f);
         }
 
-        // ---- বিভাজক ----
+        
         float y = top + ph + 7;
         cv.drawRect(pad + 6, y, W - pad - 6, y + 1, ln);
         int fN = fundArr == null ? 0 : Math.min(4, fundArr.length());
@@ -629,7 +605,7 @@ public class TaskWidget extends AppWidgetProvider {
         float fundH = fN == 0 ? 0 : 6 + fRows * 12.5f;
         float areaTop = y + 1, areaH = H - areaTop - 3 - fundH;
 
-        // ---- কাজ: বামে আজকের, মাঝে দাগ, ডানে আগামী ৭ দিনের ----
+        
         float halfW = W / 2f;
         float lx = halfW / 2f, rx = halfW + halfW / 2f, colW = halfW - pad - 6;
         p.setTextAlign(Paint.Align.CENTER);
@@ -652,7 +628,7 @@ public class TaskWidget extends AppWidgetProvider {
                 try {
                     JSONObject g = fundArr.getJSONObject(k);
                     double rc = g.optDouble("received", 0), sp = g.optDouble("spent", 0), lf = g.optDouble("left", 0);
-                    String s = g.optString("person", "") + " " + money(rc).replace("৳", "") + "−" + money(sp).replace("৳", "") + "=" + money(lf);
+                    String s = g.optString("person", "") + " " + money(rc).replace("Tk ", "") + "-" + money(sp).replace("Tk ", "") + "=" + money(lf);
                     p.setColor(lf < 0 ? 0xFFFFB4B4 : 0xFFFBD3E5);
                     float cx2 = fN == 1 ? W / 2f : (k % 2 == 0 ? lx : rx);
                     float yy = areaTop + areaH + 12 + (k / 2) * 12.5f;
@@ -664,30 +640,30 @@ public class TaskWidget extends AppWidgetProvider {
         }
         p.setTypeface(bold);
         p.setColor(0xFFFFFFFF);
-        ctext(cv, p, "আজকের কাজ (" + Islamic.bn(todayN) + ")", lx, y0, colW, 12.5f, 8.5f);
-        lines(cv, p, reg, today, todayN, tl, "আজ কোনো কাজ নেই", lx, y0, colW);
+        ctext(cv, p, "Today's Tasks (" + todayN + ")", lx, y0, colW, 12.5f, 8.5f);
+        lines(cv, p, reg, today, todayN, tl, "No tasks today", lx, y0, colW);
         p.setTypeface(bold);
         p.setColor(0xFFFFFFFF);
-        ctext(cv, p, "আগামী ৭ দিনের কাজ (" + Islamic.bn(upN) + ")", rx, y0, colW, 12.5f, 8.5f);
-        lines(cv, p, reg, up, upN, ul, "আগামী ৭ দিনে কোনো কাজ নেই", rx, y0, colW);
+        ctext(cv, p, "Next 7 Days (" + upN + ")", rx, y0, colW, 12.5f, 8.5f);
+        lines(cv, p, reg, up, upN, ul, "No upcoming tasks", rx, y0, colW);
         return bmp;
     }
 
-    // ---------- আবহাওয়া (Open-Meteo, চাবি লাগে না) ----------
+    
     static String wxDesc(int code) {
-        if (code == 0) return "পরিষ্কার";
-        if (code == 1 || code == 2) return "আংশিক মেঘলা";
-        if (code == 3) return "মেঘলা";
-        if (code == 45 || code == 48) return "কুয়াশা";
-        if (code >= 51 && code <= 57) return "গুঁড়ি বৃষ্টি";
-        if (code >= 61 && code <= 67) return "বৃষ্টি";
-        if (code >= 71 && code <= 77) return "তুষার";
-        if (code >= 80 && code <= 82) return "বৃষ্টির ঝাপটা";
-        if (code >= 95) return "বজ্রসহ বৃষ্টি";
+        if (code == 0) return "Clear";
+        if (code == 1 || code == 2) return "Partly Cloudy";
+        if (code == 3) return "Cloudy";
+        if (code == 45 || code == 48) return "Fog";
+        if (code >= 51 && code <= 57) return "Drizzle";
+        if (code >= 61 && code <= 67) return "Rain";
+        if (code >= 71 && code <= 77) return "Snow";
+        if (code >= 80 && code <= 82) return "Showers";
+        if (code >= 95) return "Thunderstorm";
         return "";
     }
 
-    /** ফোনে সেভ করা আবহাওয়া থেকে লেখা বানায় (জায়গা না মিললে বা ৬ ঘণ্টার পুরনো হলে ফাঁকা) */
+    
     static String weatherText(Context c, double[] loc) {
         try {
             SharedPreferences p = c.getSharedPreferences("weather", Context.MODE_PRIVATE);
@@ -701,7 +677,7 @@ public class TaskWidget extends AppWidgetProvider {
         }
     }
 
-    /** বর্তমান জায়গার আবহাওয়া আনে (ব্যাকগ্রাউন্ড থ্রেডে ডাকতে হবে) */
+    
     static boolean fetchWeather(Context c) {
         try {
             double[] loc = location(c);
@@ -729,10 +705,10 @@ public class TaskWidget extends AppWidgetProvider {
         }
     }
 
-    /** টাকার অংক: ৳১২,৫০০ (বাংলা সংখ্যা) */
+    
     static String money(double v) {
         long r = Math.round(Math.abs(v));
-        return (v < 0 ? "-" : "") + "৳" + Islamic.bn(String.format(java.util.Locale.US, "%,d", r));
+        return (v < 0 ? "-" : "") + "Tk " + String.format(java.util.Locale.US, "%,d", r);
     }
 
     static float lines(Canvas cv, Paint p, Typeface reg, String[] a, int total, int cap,
@@ -770,7 +746,7 @@ public class TaskWidget extends AppWidgetProvider {
         for (int id : ids) update(c, m, id);
     }
 
-    /** তিরো বাংলা ফন্ট একবার নামিয়ে ফোনে রেখে দেয় */
+    
     static void ensureFont(final Context c) {
         final File f = new File(c.getFilesDir(), FONT_FILE);
         if (f.exists() && f.length() > 10000) return;

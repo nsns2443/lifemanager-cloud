@@ -1,5 +1,5 @@
--- জীবন ব্যবস্থাপনা (LifeManager Cloud) — Cloudflare D1 Schema
--- নোট: worker.js প্রথম রিকোয়েস্টেই এই টেবিলগুলো নিজে তৈরি করে নেয়; চাইলে D1 Console-এও রান করতে পারেন।
+-- LM (Life Manager) Cloudflare D1 Schema (auto-created on first request)
+-- LM (Life Manager) Cloudflare D1 Schema (auto-created on first request)
 
 CREATE TABLE IF NOT EXISTS "Settings" ("Key" TEXT PRIMARY KEY, "Value" TEXT DEFAULT '');
 CREATE TABLE IF NOT EXISTS "Users" ("UserID" TEXT PRIMARY KEY, "Email" TEXT NOT NULL, "Name" TEXT DEFAULT '', "PasswordHash" TEXT NOT NULL, "Salt" TEXT NOT NULL, "Role" TEXT DEFAULT 'user', "Status" TEXT DEFAULT 'pending', "Setup" TEXT DEFAULT '', "CreatedAt" TEXT DEFAULT '', "LastLogin" TEXT DEFAULT '', "Photo" TEXT DEFAULT '');

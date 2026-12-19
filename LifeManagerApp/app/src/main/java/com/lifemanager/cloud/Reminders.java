@@ -10,7 +10,7 @@ import android.os.Build;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-/** কাজের রিমাইন্ডার ফোনের অ্যালার্মে বসানো ও সরানো */
+/** Schedules and cancels exact native alarm reminders */
 final class Reminders {
     private Reminders() {}
 
@@ -48,12 +48,10 @@ final class Reminders {
                 am.cancel(pi);
                 pi.cancel();
             }
-        } catch (Exception ignored) {
-        }
+        } catch (Exception ignored) {}
         prefs(c).edit().putString("sched", "[]").putString("json", "[]").apply();
     }
 
-    /** সংরক্ষিত তালিকা থেকে আবার সব অ্যালার্ম বসায় (পুরোনোগুলো আগে মুছে) */
     static void schedule(Context c) {
         AlarmManager am = (AlarmManager) c.getSystemService(Context.ALARM_SERVICE);
         String json = prefs(c).getString("json", "[]");
@@ -66,8 +64,7 @@ final class Reminders {
                 am.cancel(pi);
                 pi.cancel();
             }
-        } catch (Exception ignored) {
-        }
+        } catch (Exception ignored) {}
         long now = System.currentTimeMillis();
         JSONArray kept = new JSONArray();
         try {
@@ -77,7 +74,7 @@ final class Reminders {
                 long at = o.getLong("at");
                 if (at <= now + 2000) continue;
                 String id = o.getString("id");
-                PendingIntent pi = pendingWithData(c, id, o.optString("title", "রিমাইন্ডার"), o.optString("body", ""));
+                PendingIntent pi = pendingWithData(c, id, o.optString("title", "Reminder"), o.optString("body", ""));
                 if (Build.VERSION.SDK_INT >= 31 && !am.canScheduleExactAlarms()) {
                     am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi);
                 } else {
@@ -85,8 +82,7 @@ final class Reminders {
                 }
                 kept.put(new JSONObject().put("id", id));
             }
-        } catch (Exception ignored) {
-        }
+        } catch (Exception ignored) {}
         prefs(c).edit().putString("sched", kept.toString()).apply();
     }
 }

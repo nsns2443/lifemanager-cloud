@@ -3,12 +3,11 @@ main = "worker.js"
 compatibility_date = "2026-01-01"
 workers_dev = true
 
-# আপনার Cloudflare D1 ডাটাবেস তৈরি করে তার database_id এখানে বসান:
 [[d1_databases]]
 binding = "DB"
 database_name = "lifemanager-db"
 database_id = "63f5246a-2454-4578-96db-3e403ae1e2e1"
 
-# দৈনিক ইমেইল রিমাইন্ডার (সকাল ৭:০০ বাংলাদেশ সময় = 01:00 UTC) ও সাপ্তাহিক ব্যাকআপ (শুক্রবার ভোর ৩:০০ BD = বৃহস্পতি 21:00 UTC)
+# Daily reminder email (7:00 AM Asia/Dhaka = 01:00 UTC) and weekly backup (Fri 3:00 AM BD = Thu 21:00 UTC)
 [triggers]
 crons = ["0 1 * * *", "0 21 * * 4"]

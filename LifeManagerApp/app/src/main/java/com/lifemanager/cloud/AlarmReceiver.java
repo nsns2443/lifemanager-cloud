@@ -12,7 +12,7 @@ import android.media.RingtoneManager;
 import android.net.Uri;
 import android.os.Build;
 
-/** নির্ধারিত সময়ে রিংসহ নোটিফিকেশন দেখায় (অ্যাপ বন্ধ থাকলেও) */
+/** Fires ringing alarm notification at the scheduled time (even when app is closed) */
 public class AlarmReceiver extends BroadcastReceiver {
     static final String CHANNEL = "reminders_v1";
 
@@ -34,7 +34,7 @@ public class AlarmReceiver extends BroadcastReceiver {
 
         Notification.Builder b;
         if (Build.VERSION.SDK_INT >= 26) {
-            NotificationChannel ch = new NotificationChannel(CHANNEL, "কাজের রিমাইন্ডার", NotificationManager.IMPORTANCE_HIGH);
+            NotificationChannel ch = new NotificationChannel(CHANNEL, "Task Reminders", NotificationManager.IMPORTANCE_HIGH);
             AudioAttributes aa = new AudioAttributes.Builder()
                     .setUsage(AudioAttributes.USAGE_ALARM)
                     .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
@@ -53,14 +53,14 @@ public class AlarmReceiver extends BroadcastReceiver {
             b.setPriority(Notification.PRIORITY_MAX);
         }
         b.setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
-                .setContentTitle(title == null ? "রিমাইন্ডার" : title)
+                .setContentTitle(title == null ? "Reminder" : title)
                 .setContentText(body == null ? "" : body)
                 .setStyle(new Notification.BigTextStyle().bigText(body == null ? "" : body))
                 .setCategory(Notification.CATEGORY_ALARM)
                 .setAutoCancel(true)
                 .setContentIntent(content);
         Notification n = b.build();
-        n.flags |= Notification.FLAG_INSISTENT;   // ক্লিক/সরানো পর্যন্ত রিং বারবার বাজে (সর্বোচ্চ ১ মিনিট)
+        n.flags |= Notification.FLAG_INSISTENT;
         nm.notify(id.hashCode(), n);
     }
 }

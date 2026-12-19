@@ -10,11 +10,11 @@ android {
         applicationId "com.lifemanager.cloud"
         minSdk 24
         targetSdk 34
-        versionCode 1
-        versionName "1.0"
+        versionCode 2
+        versionName "1.5"
     }
 
-    // সব বিল্ডে একই চাবি (keystore) ব্যবহার হয়, তাই নতুন APK পুরোনোটার ওপর আপডেট হিসেবে বসে
+    // Consistent debug keystore ensures smooth in-place APK upgrades
     signingConfigs {
         debug {
             storeFile file('debug.keystore')
