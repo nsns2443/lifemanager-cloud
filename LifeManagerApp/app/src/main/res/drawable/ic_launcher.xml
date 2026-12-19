@@ -1,13 +1,50 @@
 <?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="96dp"
-    android:height="96dp"
-    android:viewportWidth="96"
-    android:viewportHeight="96">
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Deep Royal Blue to Indigo Gradient Background -->
+    <path android:pathData="M24,6 L84,6 C93.94,6 102,14.06 102,24 L102,84 C102,93.94 93.94,102 84,102 L24,102 C14.06,102 6,93.94 6,84 L6,24 C6,14.06 14.06,6 24,6 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="10"
+                android:startY="10"
+                android:endX="98"
+                android:endY="98"
+                android:type="linear">
+                <item android:offset="0" android:color="#1E40AF" />
+                <item android:offset="0.55" android:color="#2563EB" />
+                <item android:offset="1" android:color="#0F172A" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Subtle Golden Inner Ring -->
     <path
-        android:fillColor="#2563EB"
-        android:pathData="M48,48m-48,0a48,48 0,1 1,96 0a48,48 0,1 1,-96 0" />
+        android:pathData="M54,16 A38,38 0 1,1 53.99,16 Z"
+        android:strokeWidth="1.6"
+        android:strokeColor="#55FBBF24"
+        android:fillColor="#00000000" />
+
+    <!-- Elegant White Crescent Moon -->
     <path
         android:fillColor="#FFFFFF"
-        android:pathData="M58,26a24,24 0,1 0,12 40a19,19 0,1 1,-12 -40z" />
+        android:pathData="M62,28 A26,26 0 1,0 74,72 A21,21 0 1,1 62,28 Z" />
+
+    <!-- Golden 4-Point Sparkle Star (Amal / Barakah) -->
+    <path
+        android:fillColor="#FBBF24"
+        android:pathData="M69,32 L71.2,37.8 L77,40 L71.2,42.2 L69,48 L66.8,42.2 L61,40 L66.8,37.8 Z" />
+
+    <!-- Emerald Accent Check / Balance Arc (Finance + Tasks) -->
+    <path
+        android:pathData="M43,57 L50,64 L66,48"
+        android:strokeWidth="4.5"
+        android:strokeColor="#34D399"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:fillColor="#00000000" />
 </vector>
