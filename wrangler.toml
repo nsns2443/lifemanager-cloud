@@ -7,7 +7,7 @@ workers_dev = true
 [[d1_databases]]
 binding = "DB"
 database_name = "lifemanager-db"
-database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+database_id = "63f5246a-2454-4578-96db-3e403ae1e2e1"
 
 # দৈনিক ইমেইল রিমাইন্ডার (সকাল ৭:০০ বাংলাদেশ সময় = 01:00 UTC) ও সাপ্তাহিক ব্যাকআপ (শুক্রবার ভোর ৩:০০ BD = বৃহস্পতি 21:00 UTC)
 [triggers]
