@@ -28,7 +28,7 @@ import android.widget.Toast;
 public class MainActivity extends Activity {
 
     /** আপনার Cloudflare Worker-এর লিংক এখানে বসাতে পারেন (যেমন: "https://life-manager.yourname.workers.dev/")। ফাঁকা রাখলে প্রথমবার অ্যাপ খুলে লিংক চাইবে ও সেভ করে রাখবে। */
-    static final String DEFAULT_URL = "https://lifemanager-cloud.engr-nazmus-sayadat.workers.dev/";
+    static final String DEFAULT_URL = "https://lifemanager-cloud.nstask.workers.dev/";
 
     private static final int REQ_FILE = 11;
     private static final int REQ_NOTIF = 12;
