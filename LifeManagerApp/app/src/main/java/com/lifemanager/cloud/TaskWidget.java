@@ -451,13 +451,8 @@ public class TaskWidget extends AppWidgetProvider {
         return bmp;
     }
 
-    static Typeface font(Context c, boolean bold) { return bold ? Typeface.DEFAULT_BOLD : Typeface.SANS_SERIF; }
-                base = cached;
-            }
-        } catch (Throwable ignored) {
-        }
-        if (base == null) base = Typeface.DEFAULT;
-        return bold ? Typeface.create(base, Typeface.BOLD) : base;
+    static Typeface font(Context c, boolean bold) {
+        return bold ? Typeface.DEFAULT_BOLD : Typeface.SANS_SERIF;
     }
 
     
